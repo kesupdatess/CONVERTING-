@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KES Updates</title>
+
+<meta name="description" content="KES Updates - Student portal for notices, academic info, fees, cutoff, question papers, ERP and library services.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:
+radial-gradient(circle at top,#2563eb,transparent 40%),
+radial-gradient(circle at bottom,#7c3aed,transparent 40%),
+#0f172a;
+color:white;
+min-height:100vh;
+transition:.3s;
+}
+
+body.light{background:#fff;color:#111827;}
+body.dark{background:#0f172a;color:white;}
+body.contrast{background:#000;color:#ffff00;font-weight:600;}
+
+header{
+text-align:center;
+padding:70px 20px 30px;
+}
+
+.logo{font-size:55px;}
+
+h1{font-size:2.2rem;margin-top:10px;}
+
+header p{opacity:.85;margin-top:5px;}
+
+.btn{
+display:block;
+max-width:260px;
+margin:20px auto 0;
+padding:12px;
+text-align:center;
+text-decoration:none;
+border-radius:12px;
+font-weight:600;
+color:white;
+background:linear-gradient(135deg,#2563eb,#3b82f6);
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.15);
+backdrop-filter:blur(15px);
+padding:20px;
+border-radius:18px;
+margin-bottom:20px;
+}
+
+.card h2{
+margin-bottom:12px;
+}
+
+.link{
+display:block;
+padding:12px;
+margin-top:10px;
+border-radius:10px;
+background:white;
+color:#2563eb;
+font-weight:600;
+text-decoration:none;
+text-align:center;
+}
+
+.link:hover{
+transform:translateY(-2px);
+}
+
+input{
+width:100%;
+padding:14px;
+border:none;
+border-radius:14px;
+font-size:16px;
+}
+
+/* SIDEBAR */
+nav{
+position:fixed;
+top:0;
+left:-280px;
+width:260px;
+height:100%;
+background:#111827;
+padding:20px;
+display:flex;
+flex-direction:column;
+gap:12px;
+transition:.3s;
+z-index:1002;
+overflow-y:auto;
+}
+
+nav.active{left:0;}
+
+nav a{
+color:white;
+text-decoration:none;
+padding:12px;
+border-radius:10px;
+}
+
+/* OVERLAY */
+#overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.5);
+display:none;
+}
+
+#overlay.active{display:block;}
+
+.hamburger{
+position:fixed;
+top:15px;
+left:15px;
+font-size:30px;
+cursor:pointer;
+z-index:1003;
+background:rgba(255,255,255,.15);
+padding:8px 14px;
+border-radius:12px;
+}
+
+footer{
+text-align:center;
+padding:25px;
+font-size:13px;
+opacity:.7;
+}
+
+@media(max-width:480px){
+.card{padding:15px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hamburger" onclick="toggleMenu()" aria-label="Toggle Menu" role="button">☰</div>
+<div id="overlay" onclick="toggleMenu()"></div>
+
+<nav id="sidebar">
+
+<a href="#notices">📢 Notices</a>
+<a href="#student">🧑‍🎓 Student Corner</a>
+<a href="#academic">📚 Academic Info</a>
+<a href="#papers">📄 Question Papers</a>
+<a href="#erp">💳 ERP Portal</a>
+<a href="#library">📚 Library</a>
+<a href="#collab">🤝 Collaboration</a>
+<a href="#about">ℹ️ About</a>
+<a href="#our-policy">📄 Policy</a>
+
+<hr>
+
+<button onclick="setTheme('light')">☀️ Light</button>
+<button onclick="setTheme('dark')">🌙 Dark</button>
+<button onclick="setTheme('contrast')">⚡ Contrast</button>
+
+</nav>
+
+<header>
+<div class="logo">🎓</div>
+<h1>KES Updates</h1>
+<p>Notices • Student Support • Academic Resources</p>
+
+<a class="btn" href="https://instagram.com/kes_updatess" target="_blank">📸 Follow Instagram</a>
+</header>
+
+<div class="container">
+
+<input type="text" id="searchInput" placeholder="Search notices, fees, cutoff..." onkeyup="searchContent()" aria-label="Search content">
+
+<!-- NOTICES -->
+<div class="card searchable" id="notices">
+<h2>📢 Important Notices</h2>
+<a class="link" href="https://kessc.edu.in/notices/" target="_blank">Degree College Notices</a>
+<a class="link" href="https://kesjrsanghvi.com/enotices/" target="_blank">Junior College Notices</a>
+</div>
+
+<!-- STUDENT -->
+<div class="card searchable" id="student">
+<h2>🧑‍🎓 Student Corner</h2>
+
+<a class="link" href="https://forms.gle/USmraK6T7EqH7UU9A" target="_blank">😂 Submit Meme</a>
+
+<a class="link" href="mailto:kesupdatess@gmail.com">
+❓ Ask Doubt / Support
+</a>
+
+<a class="link" href="https://docs.google.com/forms/d/e/1FAIpQLSdpkELaLHjghZzWYR6EPYotuRvRDa3yQq3r5y2EHkRqrQOG8g/viewform" target="_blank">
+🚨 Report Problem
+</a>
+
+<p style="margin-top:10px;opacity:0.8;">
+Share your feedback, memes, and suggestions here! Help us improve KES Updates and make it more useful for everyone.
+</p>
+
+</div>
+
+<!-- ACADEMIC -->
+<div class="card searchable" id="academic">
+<h2>📚 Academic Info</h2>
+
+<a class="link" href="https://drive.google.com/file/d/1F9UqN7SbvUJEaWOy7jtvoiu1dNkEpqVX/view" target="_blank">
+📅 Academic Calendar 2026-27
+</a>
+
+<a class="link" href="https://drive.google.com/file/d/1vYEIClJD7QRGKD0ANY-XlPPUl-h9RN-f/view" target="_blank">
+🏫 Junior College Fees Details
+</a>
+
+<a class="link" href="https://drive.google.com/file/d/1VZeVNJ06mvhjIu6u6YeIpQzjxx2GiduN/view" target="_blank">
+🎓 Degree College Fees Structure
+</a>
+
+<a class="link" href="https://drive.google.com/file/d/1QCLLe0cetbMmHujWD_AL95FE70TCJrF5/view" target="_blank">
+📊 Junior College Cutoff List
+</a>
+
+<p style="margin-top:10px;opacity:0.8;">
+All academic documents including fees, cutoff and calendar updates are available here.
+</p>
+
+</div>
+
+<!-- PAPERS -->
+<div class="card searchable" id="papers">
+<h2>📄 Question Papers</h2>
+
+<a class="link" href="https://kessclibrary.wixsite.com/library/copy-of-question-papers" target="_blank">
+📝 Previous Year Question Papers
+</a>
+
+<p style="margin-top:10px;opacity:0.8;">
+Semester-wise question papers for exam preparation and revision.
+</p>
+
+</div>
+
+<!-- ERP -->
+<div class="card searchable" id="erp">
+<h2>💳 ERP Portal</h2>
+
+<a class="link" href="https://cimsstudentnewui.mastersofterp.in/" target="_blank">
+💰 Pay Fees & Download Receipt
+</a>
+
+<p style="margin-top:10px;opacity:0.8;">
+Official ERP system used for fee payment, result checking, credit course registration and receipt downloads.
+</p>
+
+</div>
+
+<!-- LIBRARY -->
+<div class="card searchable" id="library">
+<h2>📚 Library</h2>
+
+<a class="link" href="https://kessclibrary.ourlib.in/" target="_blank">
+📖 Online Library Catalogue
+</a>
+
+<p style="margin-top:10px;opacity:0.8;">
+KES Updates Library resources for books, catalogue search, and academic material.
+</p>
+
+</div>
+
+<!-- COLLABORATION -->
+<div class="card searchable" id="collab">
+<h2>🤝 Collaboration & Feedback</h2>
+
+<a class="link" href="mailto:kesupdatess@gmail.com">📧 Contact the KES Updates Team</a>
+
+</div>
+
+<!-- ABOUT SECTION -->
+<div class="card" id="about">
+  <h2>ℹ️ About KES Updates</h2>
+  <p>
+    KES Updates is an independent, student-managed page created to share notices, resources, and fun campus content.  
+    We are not an official college page, but our goal is to keep students informed, connected, and entertained 💙.
+  </p>
+</div>
+
+<!-- POLICY SECTION -->
+<div class="card" id="our-policy">
+  <h2>📄 Public Disclaimer & Policy Notice</h2>
+  <p>
+    Issued in the interest of transparency and legality, KES Updates operates under the following guidelines:
+  </p>
+  <ol>
+    <li><strong>Independent Platform:</strong> KES Updates is a student-managed page and not an official body; references to the college are for identification only.</li>
+    <li><strong>Legal Compliance:</strong> Content is shared under Article 19(1)(a) of the Constitution of India, IT Act 2000, Digital Media Ethics, and applicable laws.</li>
+    <li><strong>Consent & Content Control:</strong> No content is published without free, informed consent; defamatory, unlawful, obscene, hateful, or privacy-violating material is strictly avoided.</li>
+    <li><strong>Collaborations:</strong> Mentions, reposts, or collaborations do not imply endorsement or legal association.</li>
+    <li><strong>Liability & Purpose:</strong> KES Updates disclaims liability for third-party views; content is shared in good faith for informational and recreational purposes. Grievances can be addressed via direct communication.</li>
+  </ol>
+  <p>
+    <a href="https://www.instagram.com/p/DSUYS6ujFoW/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" style="color:#3b82f6; font-weight:600;">
+      Read the full KES Updates Policy
+    </a>
+  </p>
+</div>
+
+</div>
+
+<footer>
+© 2026 KES Updates
+</footer>
+
+<script>
+
+const sidebar=document.getElementById("sidebar");
+const overlay=document.getElementById("overlay");
+
+function toggleMenu(){
+sidebar.classList.toggle("active");
+overlay.classList.toggle("active");
+document.body.style.overflow =
+document.body.style.overflow==="hidden"?"":"hidden";
+}
+
+function setTheme(mode){
+document.body.classList.remove("light","dark","contrast");
+document.body.classList.add(mode);
+localStorage.setItem("theme",mode);
+}
+
+// Enhanced search with synonyms and typo handling
+const searchMap = {
+  "notices": ["notices"],
+  "student": ["student","meme","feedback","doubt","support"],
+  "academic": ["academic","calendar","fees","cutoff"],
+  "papers": ["previous year paper","past year paper","question paper","question papers","papers","exam"],
+  "erp": ["erp","fees","receipt","result","credit","payment"],
+  "library": ["library","libary","books","catalogue","catalog"],
+  "collab": ["collab","collaboration","contact","email"],
+  "about": ["about","info","information","updates"],
+  "our-policy": ["policy","guidelines","rules","disclaimer"]
+};
+
+let searchTimeout;
+function searchContent(){
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(()=>{
+    let input=document.getElementById("searchInput").value.toLowerCase();
+    let cards=document.querySelectorAll(".searchable, #about, #our-policy");
+    cards.forEach(card=>{
+      let cardId = card.id;
+      let keywords = searchMap[cardId] || [];
+      let match = keywords.some(word => input.includes(word));
+      card.style.display = match ? "block" : "none";
+    });
+  }, 200);
+}
+
+window.onload=()=>{
+let saved=localStorage.getItem("theme");
+if(saved) setTheme(saved);
+};
+
+</script>
+
+</body>
+</html>
